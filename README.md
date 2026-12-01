@@ -36,6 +36,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 - [doc/VALIDATION.md](doc/VALIDATION.md)
 - [doc/MIGRATION.md](doc/MIGRATION.md)
 
+## Déploiement avec Docker
+
+Prérequis : Docker Engine avec le plugin Docker Compose.
+
+1. Copiez `.env.example` vers `.env`, puis définissez une valeur secrète et aléatoire pour `JWT_SECRET`. Ajoutez `OPENAI_API_KEY` si vous utilisez la génération de quiz par IA et remplacez `NEXT_PUBLIC_BASE_URL` par l’URL publique de l’application.
+2. Construisez et démarrez l’application :
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+L’application est disponible sur le port `3000`. Les migrations Prisma sont appliquées automatiquement au démarrage. La base SQLite est conservée dans le volume Docker `quiz_data` lors des redémarrages et mises à jour.
+
+Pour consulter les logs : `docker compose logs -f app`. Pour arrêter l’application sans supprimer les données : `docker compose down`.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
