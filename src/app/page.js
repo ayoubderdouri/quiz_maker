@@ -60,7 +60,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent leading-tight">
-            La Plateforme de Quiz
+            La Plateformee de Quiz
             <br />
             Nouvelle Génération
           </h1>
