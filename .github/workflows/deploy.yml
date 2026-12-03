@@ -1,0 +1,38 @@
+name: Deploy Next.js to Oracle Cloud
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy through SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd ~/apps/quiz_maker
+
+            echo "Pulling latest code..."
+            git pull origin main
+
+            echo "Building Docker image..."
+            sudo docker compose build
+
+            echo "Restarting application..."
+            sudo docker compose up -d
+
+            echo "Checking containers..."
+            sudo docker compose ps
+
+            echo "Deployment completed!"
